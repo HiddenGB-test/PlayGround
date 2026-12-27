@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#070b12">
+  <title>Mecha Arena — Heavy Metal Tag Fighter</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#070b12;color:#eaf4ff}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b12}
+    body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#182432 0%,#090f19 60%,#05080d 100%);touch-action:none}
+    #shell{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);overflow:hidden;background:#080d15;box-shadow:0 0 70px #000b;border:1px solid #253344}
+    canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+    .badge{position:absolute;left:2.4%;top:3%;z-index:2;pointer-events:none;color:#b9c9d8;font-size:clamp(8px,1vw,12px);letter-spacing:.18em;font-weight:800;text-shadow:0 2px 6px #000}
+    .badge b{color:#61e5e6}.controls{position:absolute;inset:auto 0 0;display:none;justify-content:space-between;padding:12px;gap:8px;pointer-events:none}
+    .cluster{display:flex;gap:6px;align-items:end}.cluster.right{align-items:end}.touch{pointer-events:auto;border:1px solid #83e9e677;background:#08121dd9;color:#efffff;border-radius:12px;min-width:48px;height:46px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #0008;touch-action:none;user-select:none}.touch:active{background:#1b5b67}.touch.big{min-width:58px;height:56px;color:#7ff6ee}
+    @media (pointer:coarse){.controls{display:flex} .badge{top:2%}}
+  </style>
+</head>
+<body>
+  <main id="shell" aria-label="Mecha Arena fighting game">
+    <canvas id="game" width="960" height="540" aria-label="Mecha Arena 2.5D fighting game"></canvas>
+    <div class="badge">IRON CIRCUIT <b>///</b> SECTOR 09</div>
+    <div class="controls" aria-label="Touch controls">
+      <div class="cluster"><button class="touch" data-key="a">◀</button><button class="touch" data-key="d">▶</button><button class="touch" data-key="w">JUMP</button><button class="touch" data-key="s">LANE</button></div>
+      <div class="cluster right"><button class="touch" data-key="j">L</button><button class="touch" data-key="k">H</button><button class="touch" data-key="l">SHOT</button><button class="touch big" data-key="i">ASSIST</button><button class="touch big" data-key="e">HYPER</button></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
