@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#090d17">
+  <title>IRON//CLASH — Arena Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="arena" aria-label="Iron Clash fighting game arena"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Iron Clash home"><span class="brand-mark">I</span><span>IRON<span class="slash">//</span>CLASH<small>ARENA PROTOCOL</small></span></a>
+      <div class="round-label"><span class="live-dot"></span> SECTOR 07 <i>•</i> LIVE COMBAT</div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+
+    <section class="hud" id="hud" aria-label="Match status">
+      <div class="fighter-hud player-hud">
+        <div class="name-row"><div><span class="team-tag">UNIT 01 / VANGUARD</span><h2>VOLT<span> R-9</span></h2></div><div class="portrait p1">V</div></div>
+        <div class="bar-frame"><div class="bar health" id="playerHealth"></div><span>ARMOR INTEGRITY</span></div>
+        <div class="bar-frame energy-frame"><div class="bar energy" id="playerEnergy"></div><span>OVERDRIVE</span></div>
+      </div>
+      <div class="match-center"><div class="round-count">ROUND <b>01</b></div><div class="timer" id="timer">90</div><div class="match-status" id="matchStatus">READY?</div></div>
+      <div class="fighter-hud enemy-hud">
+        <div class="name-row"><div class="portrait p2">K</div><div class="enemy-name"><span class="team-tag">UNIT 09 / ROGUE</span><h2>KAIJU<span> MK-II</span></h2></div></div>
+        <div class="bar-frame"><div class="bar health" id="enemyHealth"></div><span>ARMOR INTEGRITY</span></div>
+        <div class="bar-frame energy-frame"><div class="bar energy enemy-energy" id="enemyEnergy"></div><span>OVERDRIVE</span></div>
+      </div>
+    </section>
+
+    <div class="fight-callout" id="fightCallout" aria-live="polite"></div>
+    <div class="combo-readout" id="comboReadout"></div>
+
+    <section class="start-screen" id="startScreen">
+      <div class="title-kicker"><span></span> THE CITY IS YOURS TO TAKE <span></span></div>
+      <h1>STEEL<br><em>MEETS</em> STEEL<span class="title-period">.</span></h1>
+      <p class="intro">No pilots. No limits. Just machine against machine<br class="desktop-only"> in the last arena still standing.</p>
+      <button class="primary-button" id="startButton"><span>ENTER THE ARENA</span><b>↗</b></button>
+      <div class="difficulty-row"><span>OPPONENT PROTOCOL</span><button class="difficulty active" data-level="rookie">ROOKIE</button><button class="difficulty" data-level="veteran">VETERAN</button><button class="difficulty" data-level="nightmare">NIGHTMARE</button></div>
+      <div class="howto"><span class="howto-icon">⌨</span><span><b>WASD / ARROWS</b> MOVE <i>·</i> <b>J</b> STRIKE <i>·</i> <b>K</b> HEAVY <i>·</i> <b>L</b> GUARD <i>·</i> <b>SPACE</b> DASH <i>·</i> <b>I</b> OVERDRIVE</span></div>
+    </section>
+
+    <section class="end-screen hidden" id="endScreen">
+      <div class="title-kicker"><span></span> MATCH COMPLETE <span></span></div>
+      <h1 id="resultTitle">VICTORY<span class="title-period">.</span></h1>
+      <p class="intro" id="resultText">Arena protocol complete.</p>
+      <button class="primary-button" id="rematchButton"><span>FIGHT AGAIN</span><b>↗</b></button>
+    </section>
+
+    <footer class="bottom-bar"><div class="arena-info"><span class="equalizer"><i></i><i></i><i></i><i></i></span> FORGE DISTRICT <b>/</b> NIGHT SHIFT</div><div class="tip" id="tip">TIP: A PERFECT GUARD BUILDS YOUR OVERDRIVE.</div><div class="build-label">IC<span>·</span> 09.24</div></footer>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <div class="dpad"><button data-hold="left" aria-label="Move left">◀</button><div><button data-hold="forward" aria-label="Move forward">▲</button><button data-hold="back" aria-label="Move back">▼</button></div><button data-hold="right" aria-label="Move right">▶</button></div>
+      <div class="action-pad"><button class="touch-guard" data-hold="guard">GUARD</button><button class="touch-heavy" data-action="heavy">HEAVY</button><button class="touch-light" data-action="light">STRIKE</button><button class="touch-special" data-action="special">OVERDRIVE</button><button class="touch-dash" data-action="dash">DASH</button></div>
+    </section>
+    <div class="pause-hint" id="pauseHint">ESC <span>PAUSE</span></div>
+    <div class="pause-screen hidden" id="pauseScreen"><div class="pause-card"><span class="team-tag">COMBAT SUSPENDED</span><h2>PAUSED<span>.</span></h2><p>The arena will wait.</p><button class="primary-button" id="resumeButton"><span>RESUME FIGHT</span><b>↗</b></button><button class="text-button" id="quitButton">RETURN TO MENU</button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
