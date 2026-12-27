@@ -12,9 +12,10 @@
     #shell{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);overflow:hidden;background:#080d15;box-shadow:0 0 70px #000b;border:1px solid #253344}
     canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
     .badge{position:absolute;left:2.4%;top:3%;z-index:2;pointer-events:none;color:#b9c9d8;font-size:clamp(8px,1vw,12px);letter-spacing:.18em;font-weight:800;text-shadow:0 2px 6px #000}
-    .badge b{color:#61e5e6}.controls{position:absolute;inset:auto 0 0;display:none;justify-content:space-between;padding:12px;gap:8px;pointer-events:none}
-    .cluster{display:flex;gap:6px;align-items:end}.cluster.right{align-items:end}.touch{pointer-events:auto;border:1px solid #83e9e677;background:#08121dd9;color:#efffff;border-radius:12px;min-width:48px;height:46px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #0008;touch-action:none;user-select:none}.touch:active{background:#1b5b67}.touch.big{min-width:58px;height:56px;color:#7ff6ee}
-    @media (pointer:coarse){.controls{display:flex} .badge{top:2%}}
+    .badge b{color:#61e5e6}.controls{position:absolute;inset:auto 0 0;z-index:3;display:none;flex-direction:column;align-items:stretch;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:6px;pointer-events:none}
+    .cluster{display:flex;justify-content:space-between;gap:6px;align-items:end;min-width:0}.cluster.right{align-items:end}.touch{pointer-events:auto;border:1px solid #83e9e677;background:#08121dd9;color:#efffff;border-radius:12px;min-width:48px;height:46px;padding:0 6px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #0008;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.touch:active{background:#1b5b67}.touch.big{min-width:58px;height:46px;color:#7ff6ee}
+    @media (pointer:coarse),(hover:none){.controls{display:flex}.cluster .touch{flex:1;min-width:0;max-width:96px}.cluster .touch.big{min-width:0}.badge{top:2%}}
+    @media (pointer:coarse) and (max-width:420px),(hover:none) and (max-width:420px){.controls{gap:4px;padding-top:4px}.cluster{gap:4px}.touch{height:40px;padding:0 2px;font-size:clamp(8px,2.8vw,11px);border-radius:9px}}
   </style>
 </head>
 <body>
@@ -22,7 +23,7 @@
     <canvas id="game" width="960" height="540" aria-label="Mecha Arena 2.5D fighting game"></canvas>
     <div class="badge">IRON CIRCUIT <b>///</b> SECTOR 09</div>
     <div class="controls" aria-label="Touch controls">
-      <div class="cluster"><button class="touch" data-key="a">◀</button><button class="touch" data-key="d">▶</button><button class="touch" data-key="w">JUMP</button><button class="touch" data-key="s">LANE</button></div>
+      <div class="cluster"><button class="touch" data-key="a">LEFT</button><button class="touch" data-key="d">RIGHT</button><button class="touch" data-key="w">JUMP</button><button class="touch" data-key="s">LANE</button></div>
       <div class="cluster right"><button class="touch" data-key="j">L</button><button class="touch" data-key="k">H</button><button class="touch" data-key="l">SHOT</button><button class="touch big" data-key="i">ASSIST</button><button class="touch big" data-key="e">HYPER</button></div>
     </div>
   </main>
