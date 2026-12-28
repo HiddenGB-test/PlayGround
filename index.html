@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#090d17">
+<title>NEON//TAG — Duo Mech Brawl</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="topbar"><div class="brand"><span class="brand-mark">N</span><div><b>NEON<span>//</span>TAG</b><small>DUO MECH BRAWL · BUILD 01</small></div></div><div class="top-status"><i></i> ARCADE LINK <span>●</span> 60 HZ</div><button id="soundBtn" class="sound" aria-label="Toggle sound">♫ <span>SOUND</span></button></header>
+  <section class="game-wrap" aria-label="Fighting game">
+    <canvas id="game" width="960" height="540" aria-label="Neon Tag fighting arena"></canvas>
+    <div id="startScreen" class="overlay">
+      <div class="title-kicker">A TWO-ON-TWO MECHA SHOWDOWN</div><h1>TAG IN.<br><em>TRANSFORM.</em></h1>
+      <p>Pick your squad. Own the lane. Make every switch count.</p>
+      <div class="select-row"><div class="pick"><label>POINT FIGHTER</label><select id="pointPick"><option value="tank">TANK · IRONCLAD</option><option value="jet">JET · SKYRAZOR</option><option value="bike">BIKE · RIOT</option><option value="car">CAR · VECTOR</option></select></div><div class="pick"><label>ASSIST PARTNER</label><select id="assistPick"><option value="jet">JET · SKYRAZOR</option><option value="tank">TANK · IRONCLAD</option><option value="bike">BIKE · RIOT</option><option value="car">CAR · VECTOR</option></select></div></div>
+      <button id="startBtn" class="start-btn">DEPLOY SQUAD <span>▶</span></button><div class="start-foot">MOVE <b>WASD / ARROWS</b> &nbsp;·&nbsp; ATTACK <b>J K U</b> &nbsp;·&nbsp; TAG <b>P</b></div>
+    </div>
+    <div class="match-banner" id="matchBanner"></div>
+    <button id="pauseBtn" class="pause" aria-label="Pause">Ⅱ</button>
+  </section>
+  <section class="controls-bar"><div class="tip"><span class="keycap">J</span><b>LIGHT</b><small>FAST HIT</small></div><div class="tip"><span class="keycap">K</span><b>HEAVY</b><small>WEAPON MORPH</small></div><div class="tip"><span class="keycap">U</span><b>SPECIAL</b><small>SIGNATURE</small></div><div class="tip"><span class="keycap">I</span><b>DASH</b><small>HOLD TO TRANSFORM</small></div><div class="tip"><span class="keycap">O</span><b>SUPER</b><small>SPEND METER</small></div><div class="tip"><span class="keycap">P</span><b>TAG</b><small>SWAP PARTNER</small></div><div class="tip mute"><span class="keycap">↓</span><b>GUARD</b><small>HOLD BACK / CROUCH</small></div></section>
+  <section class="mobile-hud" aria-label="Touch controls">
+    <div class="move-pad"><button data-input="left">◀</button><button data-input="up">▲</button><button data-input="down">▼</button><button data-input="right">▶</button></div>
+    <div class="action-pad"><button data-input="light" class="touch-light">L</button><button data-input="heavy" class="touch-heavy">H</button><button data-input="special" class="touch-special">SP</button><button data-input="dash" class="touch-dash">D</button><button data-input="super" class="touch-super">S</button><button data-input="tag" class="touch-tag">TAG</button></div>
+  </section>
+  <footer><span>© 2089 · NEON CITY CIRCUIT</span><span>2V2 TAG PROTOCOL <i></i> ALL SYSTEMS NOMINAL</span></footer>
+</main>
+<script src="game.js"></script>
+</body></html>
